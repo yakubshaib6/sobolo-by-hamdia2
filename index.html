@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sobolo by Hamdia — Fresh Sobolo Daily</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --hibiscus: #9B1B30;
+    --hibiscus-dark: #6B0F1F;
+    --gold: #C8922A;
+    --cream: #FAF7F2;
+    --text: #1A1A1A;
+    --text-muted: #6B6B6B;
+    --white: #FFFFFF;
+    --border: #E8E0D5;
+    --success: #2D7A4F;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); }
+
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--hibiscus); letter-spacing: -0.5px; }
+  .logo span { color: var(--gold); font-style: italic; }
+  .nav-cta {
+    background: var(--hibiscus);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.4rem;
+    border-radius: 30px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--hibiscus), #C41E3D);
+    color: white;
+    padding: 6rem 2rem 5rem;
+    text-align: center;
+    position: relative;
+  }
+  .hero-tag {
+    background: rgba(255,255,255,0.2);
+    padding: 0.5rem 1.2rem;
+    border-radius: 30px;
+    display: inline-block;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .hero p { font-size: 1.15rem; max-width: 500px; margin: 0 auto 2.5rem; opacity: 0.95; }
+
+  .btn {
+    padding: 0.9rem 2rem;
+    border-radius: 30px;
+    font-size: 1.05rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    margin: 0.5rem;
+  }
+  .btn-primary { background: white; color: var(--hibiscus); }
+  .btn-secondary { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.8); }
+
+  .section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+
+<!-- ==================== EASY TO EDIT CONFIG ==================== -->
+<script>
+const CONFIG = {
+  businessName: "Sobolo by Hamdia",
+  location: "Gambaga",
+  tagline: "🌺 Handcrafted in Gambaga",
+  whatsappNumber: "0594311150",
+  mainHeading: "Fresh Sobolo,<br><em>Every Single Day</em>",
+  description: "Real hibiscus. Real ginger. Real love. Made fresh every morning in Gambaga."
+};
+</script>
+<!-- ========================================================== -->
+
+<nav>
+  <div class="logo" id="nav-logo">Sobolo <span>by Hamdia</span></div>
+  <button class="nav-cta" onclick="window.open('https://wa.me/233' + CONFIG.whatsappNumber, '_blank')">
+    Order on WhatsApp
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag" id="hero-tag"></div>
+  <h1 id="main-heading"></h1>
+  <p id="hero-desc"></p>
+  
+  <div>
+    <button class="btn btn-primary" onclick="scrollTo('#order')">Place Your Order</button>
+    <button class="btn btn-secondary" onclick="downloadFlyer()">📥 Download Flyer</button>
+  </div>
+</section>
+
+<!-- FLAVOURS -->
+<section class="section" id="flavors">
+  <div class="section-label">What We Offer</div>
+  <h2 class="section-title">Pick Your Flavour</h2>
+  <div class="flavors-grid" id="flavors-grid"></div>
+</section>
+
+<!-- ORDER FORM -->
+<section id="order" style="background:white; padding:5rem 2rem;">
+  <div style="max-width:860px; margin:0 auto;">
+    <div class="section-label">Place an Order</div>
+    <h2 class="section-title">Order Before She Leaves 🏠</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:2rem;" id="order-grid">
+      <!-- Form fields will be added by JavaScript -->
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast" style="position:fixed; bottom:20px; right:20px; background:#333; color:white; padding:1rem 1.5rem; border-radius:10px; display:none;"></div>
+
+<footer style="background:var(--hibiscus-dark); color:white; text-align:center; padding:2rem;">
+  Made with 🌺 for <strong>Sobolo by Hamdia</strong> • Gambaga, Ghana
+</footer>
+
+<script>
+// Apply Config
+document.getElementById('hero-tag').textContent = CONFIG.tagline;
+document.getElementById('main-heading').innerHTML = CONFIG.mainHeading;
+document.getElementById('hero-desc').textContent = CONFIG.description;
+
+// Simple Flyer Download Function
+function downloadFlyer() {
+  alert("📸 Flyer is being prepared...\n\nFor now, you can take screenshot of this website or I can generate a proper flyer image for you.");
+  // Later we can link actual flyer image here
+}
+
+// Scroll function
+function scrollTo(id) {
+  document.querySelector(id).scrollIntoView({ behavior: "smooth" });
+}
+
+showToast("Website Loaded Successfully 🌺");
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.style.display = 'block';
+  setTimeout(() => toast.style.display = 'none', 3000);
+}
+</script>
+</body>
+</html>
